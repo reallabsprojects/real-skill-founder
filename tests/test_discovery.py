@@ -31,7 +31,7 @@ class Discovery(unittest.TestCase):
             self.assertEqual(r.inspect_candidates('example',1)['candidates'][0]['commit'],'a'*40)
     def test_bound_approval(self):
         with tempfile.TemporaryDirectory() as t:
-            root=Path(t); st=root/'s'; p=root/'p'; q=root/'q'; p.mkdir(); q.mkdir(); r.stage(st,{'SKILL.md':GOOD},SOURCE)
+            root=Path(t).resolve(strict=True); st=root/'s'; p=root/'p'; q=root/'q'; p.mkdir(); q.mkdir(); r.stage(st,{'SKILL.md':GOOD},SOURCE)
             digest=r.approval_request(st,p,'gemini')['approval_sha256']
             for dest,agent in [(p,'claude'),(q,'gemini')]:
                 with self.assertRaises(r.Failure): r.install(st,dest,agent,digest)
@@ -40,7 +40,7 @@ class Discovery(unittest.TestCase):
             self.assertEqual(r.inventory(p,'gemini')[0]['name'],'example')
     def test_all_targets(self):
         with tempfile.TemporaryDirectory() as t:
-            root=Path(t); st=root/'s'; r.stage(st,{'SKILL.md':GOOD},SOURCE)
+            root=Path(t).resolve(strict=True); st=root/'s'; r.stage(st,{'SKILL.md':GOOD},SOURCE)
             for agent,loc in r.TARGETS.items():
                 project=root/agent; project.mkdir()
                 digest=r.approval_request(st,project,agent)['approval_sha256']
