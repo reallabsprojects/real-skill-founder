@@ -2,9 +2,12 @@
 
 ![RealSkillFounder](brand/assets/lockup.svg)
 
-**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.6
+**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.7
 
 Review-first meta-skill and Python CLI for discovering public GitHub Agent Skills, mapping capability gaps, comparing candidates and managing approved project-local installations. Formerly RealSkillX.
+
+## About
+Created by **Amir Mirbagheri** · **Real Labs**. Run `python real-skill-founder/scripts/rsf.py about` for machine-readable credits and version.
 
 ## Quick start
 Requires Python 3.10+ and a virtual environment. From extracted source:
@@ -30,7 +33,7 @@ Import the `real-skill-founder/` folder in an Agent Skills-compatible host, or u
 - Industrial Intelligence identity, bilingual GitHub Pages landing page, CI workflow and release documentation.
 
 ## Limitations
-This is a release candidate, not a certified security product. Ranking is lexical; binary packages, automatic dependency execution and global/account writes are not supported. The regression suite uses local fixtures. Separate live GitHub discovery and search passed on Linux and Windows; Codex listed the packaged skill in an isolated Linux test. Model-driven activation, other native hosts, optional MCP wire integration and GitHub Actions are unverified. Use trusted single-writer workspaces; checks do not protect against a hostile concurrent filesystem writer, forged local records or all prompt injections. A digest binds data, not human identity. Review licenses before redistribution. The original source code in this candidate is under MIT, copyright 2026 Amir Mirbagheri. Third-party dependencies and skills keep their own terms; brand assets and marks are excluded. This candidate has not been published.
+This is a release candidate, not a certified security product. Ranking is lexical; binary packages, automatic dependency execution and global/account writes are not supported. The regression suite uses local fixtures. Separate live GitHub discovery and search passed on Linux and Windows; Codex listed the packaged skill in an isolated Linux test. Model-driven activation, other native hosts, optional MCP wire integration and GitHub Actions are unverified. Use trusted single-writer workspaces; checks do not protect against a hostile concurrent filesystem writer, forged local records or all prompt injections. A digest binds data, not human identity. Review licenses before redistribution. The original source code in this candidate is under MIT, copyright 2026 Amir Mirbagheri. Third-party dependencies and skills keep their own terms; brand assets and marks are excluded. Check GitHub Releases for published candidates.
 
 [Persian guide](README.fa.md) · [Compatibility](docs/COMPATIBILITY.md) · [Security](SECURITY.md) · [QA](docs/QA.md) · [Release](docs/RELEASE.md) · [Identity](brand/IDENTITY.md)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RealSkillFounder 1.0.0-rc.6: review-first public GitHub skill installer."""
+"""RealSkillFounder 1.0.0-rc.7: review-first public GitHub skill installer."""
 import argparse
 import base64
 import hashlib
@@ -21,7 +21,7 @@ from discovery import plan, rank
 import management
 import packs
 
-VERSION = '1.0.0-rc.6'
+VERSION = '1.0.0-rc.7'
 MAX_FILE, MAX_TOTAL, MAX_FILES = 1024*1024, 8*1024*1024, 128
 TARGETS = {'codex': '.agents/skills', 'claude': '.claude/skills', 'copilot': '.github/skills', 'generic': '.agents/skills', 'gemini': '.gemini/skills', 'cursor': '.cursor/skills', 'opencode': '.opencode/skills'}
 RESERVED = { 'CON','PRN','AUX','NUL', *(f'COM{i}' for i in range(1,10)), *(f'LPT{i}' for i in range(1,10)) }
@@ -53,7 +53,12 @@ def api(path, **params):
         with build_opener(NoRedirect()).open(Request(url, headers=headers), timeout=20) as res:
             data = res.read(12*1024*1024+1)
             need(len(data)<=12*1024*1024, 'API response exceeds limit')
-            return json.loads(data)
+            try:
+                payload = json.loads(data)
+            except (ValueError, RecursionError):
+                raise Failure('GitHub returned an unreadable API response. Retry later.') from None
+            need(isinstance(payload,dict), 'GitHub returned an unexpected API response. Retry later.')
+            return payload
     except HTTPError as e:
         if e.code in (403, 429):
             headers = e.headers or {}
@@ -306,6 +311,7 @@ def main():
     s=sub.add_parser('recommend'); s.add_argument('query'); s.add_argument('--limit',type=int,default=3)
     s=sub.add_parser('pack'); s.add_argument('task'); s.add_argument('--project',type=Path); s.add_argument('--agent',choices=TARGETS,default='generic'); s.add_argument('--online',action='store_true'); s.add_argument('--max-gaps',type=int,default=3)
     s=sub.add_parser('targets')
+    sub.add_parser('about',help='show version and creator credits')
     for cmd in ('verify','remove','restore','update','archives'):
         s=sub.add_parser(cmd); s.add_argument('name'); s.add_argument('--project',required=True,type=Path); s.add_argument('--agent',required=True,choices=TARGETS)
         if cmd in ('remove','restore','update'): s.add_argument('--approve')
@@ -313,7 +319,10 @@ def main():
         if cmd=='update': s.add_argument('--stage',required=True,type=Path)
     a=p.parse_args()
     try:
-        if a.cmd=='pack': emit(packs.build(sys.modules[__name__],a.task,a.project,a.agent,a.online,a.max_gaps))
+        if a.cmd=='about':
+            emit({'product':'RealSkillFounder','version':VERSION,'stage':'release candidate',
+                  'creator':'Amir Mirbagheri','creator_fa':'امیر میرباقری','studio':'Real Labs'})
+        elif a.cmd=='pack': emit(packs.build(sys.modules[__name__],a.task,a.project,a.agent,a.online,a.max_gaps))
         elif a.cmd=='verify': emit(management.verify(sys.modules[__name__],a.project,a.agent,a.name))
         elif a.cmd=='archives': emit(management.archives(sys.modules[__name__],a.project,a.agent,a.name))
         elif a.cmd in ('remove','restore','update'): emit(management.action(sys.modules[__name__],a.project,a.agent,a.name,a.cmd,getattr(a,'stage',None),getattr(a,'archive_id',None),a.approve))

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.7
+
+- Malformed GitHub response bodies now return a clean, actionable error; later independent shortlist entries can still be checked.
+- Added a read-only `about` command with creator credits and version.
+
 ## 1.0.0-rc.6
 - Distinguish GitHub rate limits from unrelated access denials and stop remaining remote calls for the current search.
 - Preserve local recommendations and report the retry window when supplied. No automatic retry.
