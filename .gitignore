@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+review-*/
+.env
+.rsf-vault/

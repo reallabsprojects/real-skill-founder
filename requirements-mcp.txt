@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional v1 SDK; install in an isolated environment. Integration not verified locally.
+mcp>=1.12,<2
