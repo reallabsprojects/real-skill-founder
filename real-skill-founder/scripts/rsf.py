@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RealSkillFounder 1.0.0-rc.7: review-first public GitHub skill installer."""
+"""RealSkillFounder 1.0.0-rc.8: review-first public GitHub skill installer."""
 import argparse
 import base64
 import hashlib
@@ -21,7 +21,7 @@ from discovery import plan, rank
 import management
 import packs
 
-VERSION = '1.0.0-rc.7'
+VERSION = '1.0.0-rc.8'
 MAX_FILE, MAX_TOTAL, MAX_FILES = 1024*1024, 8*1024*1024, 128
 TARGETS = {'codex': '.agents/skills', 'claude': '.claude/skills', 'copilot': '.github/skills', 'generic': '.agents/skills', 'gemini': '.gemini/skills', 'cursor': '.cursor/skills', 'opencode': '.opencode/skills'}
 RESERVED = { 'CON','PRN','AUX','NUL', *(f'COM{i}' for i in range(1,10)), *(f'LPT{i}' for i in range(1,10)) }
@@ -89,6 +89,12 @@ def api(path, **params):
         raise Failure(f'GitHub HTTP {e.code}; check public repository, ref or authentication.') from None
 
     except (URLError, TimeoutError) as e: raise Failure('GitHub network request failed.') from None
+
+def search_items(result):
+    items = result.get('items') if isinstance(result, dict) else None
+    need(isinstance(items, list) and all(isinstance(item, dict) for item in items),
+         'GitHub search results were incomplete or unreadable. Retry later.')
+    return items
 
 def repo_path(repo):
     need(bool(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}', repo)), 'Use owner/repository')
@@ -274,7 +280,7 @@ def inspect_candidates(query, limit):
     need(1<=len(query)<=120 and not re.search(r'[:\x00-\x1f]',query),'Use generic keywords only')
     hits=api('/search/repositories',q=query+' skill in:name,description,readme',per_page=limit)
     candidates=[]; skipped=[]
-    for repo in hits['items'][:limit]:
+    for repo in search_items(hits)[:limit]:
         if repo.get('private',True): continue
         name=repo['full_name']
         try:
@@ -335,10 +341,10 @@ def main():
             need(len(a.query.strip()) in range(1,201) and not re.search(r'[:\x00-\x1f]',a.query),'Use plain search keywords (no qualifiers)')
             if a.code:
                 need(bool(os.environ.get('GITHUB_TOKEN')),'Code search requires GITHUB_TOKEN'); result=api('/search/code',q=a.query+' filename:SKILL.md',per_page=20)
-                emit({'incomplete':result.get('incomplete_results'),'candidates':[{'repository':i['repository']['full_name'],'path':i['path'],'url':i['html_url']} for i in result['items'] if not i['repository'].get('private',True)]})
+                emit({'incomplete':result.get('incomplete_results'),'candidates':[{'repository':i['repository']['full_name'],'path':i['path'],'url':i['html_url']} for i in search_items(result) if not i['repository'].get('private',True)]})
             else:
                 result=api('/search/repositories',q=a.query+' skill in:name,description,readme',per_page=20)
-                emit({'incomplete':result.get('incomplete_results'),'candidates':[{'repository':i['full_name'],'description':i['description'],'stars':i['stargazers_count'],'updated':i['pushed_at'],'url':i['html_url']} for i in result['items'] if not i['private']]})
+                emit({'incomplete':result.get('incomplete_results'),'candidates':[{'repository':i['full_name'],'description':i['description'],'stars':i['stargazers_count'],'updated':i['pushed_at'],'url':i['html_url']} for i in search_items(result) if not i['private']]})
         elif a.cmd=='discover':
             _,commit,tree=list_tree(a.repo,a.ref); emit({'repository':a.repo,'commit':commit,'skills':[i['path'] for i in tree if i['type']=='blob' and PurePosixPath(i['path']).name=='SKILL.md']})
         elif a.cmd=='prepare':

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.8 (candidate)
+
+- Missing or invalid search result collections now produce a readable retry message; a valid empty result remains distinct. Independent shortlist searches continue after one unreadable response.
+- Added a manual alternate Intel runner for CI capacity incidents without replacing the normal Apple Silicon coverage.
+
 ## v1.0.0-rc.7
 
 - Malformed GitHub response bodies now return a clean, actionable error; later independent shortlist entries can still be checked.

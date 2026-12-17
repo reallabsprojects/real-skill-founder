@@ -4,7 +4,7 @@ description: Identify project capability gaps, discover and rank public GitHub A
 compatibility: Network access for discovery. Optional CLI requires Python 3.10+ and PyYAML. Installation needs a supported skill manager or approved writable project path.
 metadata:
   author: Real Labs
-  version: "1.0.0-rc.7"
+  version: "1.0.0-rc.8"
   creator: Amir Mirbagheri
 ---
 # RealSkillFounder

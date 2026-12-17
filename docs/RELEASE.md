@@ -1,11 +1,11 @@
-# Public release gate — v1.0.0-rc.6
-Publication staging only. Do not mark the candidate stable by renaming it.
+# Public preview gate — 1.0.0-rc.8
 
-- [x] Local Linux and Windows regression and live GitHub smoke evidence for RC6 runtime; see [QA](QA.md).
-- [x] Packaged skill discovery through Codex on isolated Linux; model use remains untested.
-- [x] Apply MIT to the original source code, copyright 2026 Amir Mirbagheri; see [license](../LICENSE).
-- [ ] Verify applicable third-party notices and rights to use the brand assets for the intended publication; see [rights](RIGHTS-AND-LICENSE.md).
-- [x] Source, tests, and workflows staged privately; test workspaces, credentials and historical private reports excluded.
-- [ ] Run GitHub Actions against the exact release commit. Save all six regression matrix results and live smoke output. A failed or skipped relevant gate is not a pass.
-- [ ] If suitable for a public preview, release as a **pre-release** with tag `v1.0.0-rc.6`. Attach the release assets and their regenerated SHA-256 manifest. Preserve the approved MIT notice and keep any third-party terms distinct. A stable release is a separate promotion with updated artifacts, tests and claims.
-- [ ] After final publication approval, verify visibility, download each asset without authentication and compare its checksum. Recheck links before activating public GitHub Pages from `main:/docs` or promoting the release.
+RC8 is a preview candidate, not stable.
+
+- [x] Local Linux / Python 3.12 regression suite: 67 tests.
+- [x] Linux offline installable-skill package verified separately. This does not confirm conversational activation in ChatGPT, Claude or Gemini.
+- [x] MIT applies only to original source and associated developer documentation, see [license and scope](RIGHTS-AND-LICENSE.md).
+- [ ] Run GitHub Actions on this exact commit for Linux, Windows and macOS with Python 3.10 and 3.12. If hosted ARM capacity prevents the macOS run, use the manual Intel workflow as a documented fallback, not as ARM validation.
+- [ ] Complete the relevant steps in [Host acceptance](HOST-ACCEPTANCE.md) before advertising working installation/activation per host.
+- [ ] Confirm scope for public **pre-release** v1.0.0-rc.8. Attach the skill archive and its exact SHA-256 manifest. Do not mark as stable.
+- [ ] After publication, verify anonymous asset download and checksum. The last public preview v1.0.0-rc.7 remains the rollback link. Treat Pages deployment as a separate task.

@@ -41,3 +41,21 @@ class ReleaseRC7Test(unittest.TestCase):
         with patch.object(rsf, 'plan', return_value=plan), patch.object(rsf, 'inspect_candidates', side_effect=payloads):
             out = rsf.packs.build(rsf, 'design app', online=True)
         self.assertEqual([x['status'] for x in out['shortlist']], ['search failed', 'unreviewed'])
+
+    def test_incomplete_search_results_do_not_end_other_shortlist_groups(self):
+        plan = {'capabilities': [
+            {'capability': 'one', 'status': 'candidate-gap', 'search_query': 'one'},
+            {'capability': 'two', 'status': 'candidate-gap', 'search_query': 'two'}
+        ]}
+        payloads = [{'items': None}, {'items': []}]
+        with patch.object(rsf, 'plan', return_value=plan), patch.object(rsf, 'api', side_effect=payloads):
+            out = rsf.packs.build(rsf, 'design app', online=True)
+        self.assertIn('Retry later', out['shortlist'][0]['reason'])
+        self.assertEqual(out['shortlist'][1]['status'], 'unreviewed')
+        self.assertEqual(out['shortlist'][1]['candidates'], [])
+
+    def test_search_item_array_types_and_valid_empty_results(self):
+        for result in ({}, {'items': {}}, {'items': None}, {'items': ['unexpected']}):
+            with self.subTest(result=result), self.assertRaises(rsf.Failure):
+                rsf.search_items(result)
+        self.assertEqual(rsf.search_items({'items': []}), [])
