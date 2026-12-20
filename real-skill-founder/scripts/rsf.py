@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RealSkillFounder 1.0.0-rc.8: review-first public GitHub skill installer."""
+"""RealSkillFounder 1.0.0-rc.9: review-first public GitHub skill installer."""
 import argparse
 import base64
 import hashlib
@@ -21,7 +21,7 @@ from discovery import plan, rank
 import management
 import packs
 
-VERSION = '1.0.0-rc.8'
+VERSION = '1.0.0-rc.9'
 MAX_FILE, MAX_TOTAL, MAX_FILES = 1024*1024, 8*1024*1024, 128
 TARGETS = {'codex': '.agents/skills', 'claude': '.claude/skills', 'copilot': '.github/skills', 'generic': '.agents/skills', 'gemini': '.gemini/skills', 'cursor': '.cursor/skills', 'opencode': '.opencode/skills'}
 RESERVED = { 'CON','PRN','AUX','NUL', *(f'COM{i}' for i in range(1,10)), *(f'LPT{i}' for i in range(1,10)) }

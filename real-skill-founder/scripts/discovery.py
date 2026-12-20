@@ -19,6 +19,13 @@ PROFILES = {
 
 def normalize(text):
     text=unicodedata.normalize('NFKC',text).casefold().replace('ي','ی').replace('ك','ک')
+    # Ignore Arabic vowel marks and elongation without dropping marks in other scripts.
+    text = ''.join(
+        ch for ch in text
+        if ch != '\u0640' and not (
+            unicodedata.category(ch) == 'Mn' and unicodedata.name(ch, '').startswith('ARABIC ')
+        )
+    )
     return ' '.join(re.sub(r'[^\w]+',' ',text.replace('_',' ')).split())
 
 def words(text): return set(normalize(text).split())

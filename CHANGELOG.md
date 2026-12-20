@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.9 (candidate)
+
+- Recognize Persian and Arabic planning keywords with vowel marks or elongation in local discovery.
+- Added five offline CLI regressions, including mixed-language detection and word boundaries.
+
 ## v1.0.0-rc.8 (candidate)
 
 - Missing or invalid search result collections now produce a readable retry message; a valid empty result remains distinct. Independent shortlist searches continue after one unreadable response.

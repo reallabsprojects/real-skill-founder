@@ -2,7 +2,7 @@
 
 ![RealSkillFounder](brand/assets/lockup.svg)
 
-**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.8
+**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.9
 
 Review-first meta-skill and Python CLI for discovering public GitHub Agent Skills, mapping capability gaps, comparing candidates and managing approved project-local installations. Formerly RealSkillX.
 
