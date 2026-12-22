@@ -1,0 +1,2 @@
+751f7f6690abd6eadf63291abb3b370d0ce620a594d296fe91dc179d645c2405  RealSkillFounder-1.0.0-rc.10-Source.zip
+2f59a174c35fc459e64a9c40a499c66c075cc33d981571e6090b0d64718a5dfe  RealSkillFounder-1.0.0-rc.10-Skill.zip
