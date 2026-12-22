@@ -11,3 +11,9 @@ Evidence applies to unchanged RC6 runtime and packaged skill. Publication stagin
 | macOS native host activation, integrated MCP, other host activations | Not verified | Passing regressions are not an end-to-end host activation test |
 
 Persian summary: لینوکس ۶۲ آزمون موفق؛ ویندوز ۶۱ موفق و یک آزمون لینک نمادین اجرا نشد. کشف و جست‌وجوی واقعی GitHub روی هر دو سیستم موفق بود. شناخته‌شدن اسکیل در فهرست Codex روی لینوکس تأیید شد، نه استفاده توسط مدل. در اجرای اول CI، آزمون زنده و دو نوبت لینوکس موفق بودند؛ دو مقایسهٔ مسیر در تست‌های ویندوز و مک اصلاح شدند و نتیجه فقط پس از اجرای دوبارهٔ ماتریس روی همین تغییر قابل اعلام است. فعال‌سازی در مک و میزبان‌های دیگر و یکپارچگی MCP هنوز تأیید نشده‌اند.
+
+## Hosted macOS runner capacity
+
+In [RC7 Tests #5](https://github.com/reallabsprojects/real-skill-founder/actions/runs/49150636125), both macOS jobs were never acquired by hosted runners. This was an infrastructure failure, not a macOS application pass or fail. GitHub also reported an internal server error.
+
+Push and PR keep the six-job matrix (Linux, Windows, macOS ARM, Python 3.10/3.12). If the ARM runner does not acquire a job, retry at the same commit, or dispatch **Tests** for the same commit with `macos-15-intel`, where available. Record the runner architecture in release notes: an Intel pass does not certify Apple Silicon. Keep pending gates explicit and avoid repeated retries while capacity is constrained.

@@ -1,5 +1,16 @@
 name: Tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS hosted runner (Intel is a manual fallback for ARM capacity outages)
+        type: choice
+        options:
+          - macos-15
+          - macos-15-intel
+        default: macos-15
 permissions:
   contents: read
 jobs:
@@ -8,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, "${{ inputs.macos_runner || 'macos-15' }}"]
         python-version: ['3.10', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
