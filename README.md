@@ -55,3 +55,5 @@ This is a release candidate, not a certified security product. Ranking is lexica
 [Native host test scope](docs/HOST-ACCEPTANCE.md).
 
 [GitHub-first publishing guide (Persian)](docs/PUBLISH-FIRST-FA.md).
+
+[Release readiness checklist / چک‌لیست انتشار و وضعیت آزمون‌ها](RELEASE_CHECKLIST.md)
