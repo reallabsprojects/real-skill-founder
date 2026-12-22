@@ -1,3 +1,6 @@
+> **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.9](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.9)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/)
+> برای بهبود جست‌وجوی فارسی RC9 بستهٔ تگ‌شده را دانلود کنید. سورس شاخهٔ `main` و راهنمای زیر مربوط به مبنای RC7 هستند.
+
 # RealSkillFounder — ریل اسکیل فاندر
 ساختهٔ **امیر میرباقری** از **Real Labs**.
 
