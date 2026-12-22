@@ -1,3 +1,6 @@
+> **Latest public release candidate: [v1.0.0-rc.9](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.9)** · [Website](https://reallabsprojects.github.io/real-skill-founder/) · [فارسی](README.fa.md)
+> Download the tagged release for RC9 Persian search improvements. The `main` source and guide below describe the RC7 baseline; do not treat them as the RC9 package.
+
 # RealSkillFounder
 
 ![RealSkillFounder](brand/assets/lockup.svg)
