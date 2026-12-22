@@ -25,3 +25,11 @@ Push and PR keep the six-job matrix (Linux, Windows, macOS ARM, Python 3.10/3.12
 - Windows reparse metadata behavior is covered in synthetic fixtures; actual RC10 Windows and macOS/Junction behavior is not yet verified.
 - Historical public main CI run [51027444044](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51027444044) completed Ubuntu and Windows on Python 3.10/3.12 successfully; both macOS jobs were cancelled with no executed steps. This is not a macOS application pass or fail. RC10 must run its own matrix.
 - Model-driven activation and optional MCP wire integration remain unverified.
+
+
+## RC10 public pre-release and Windows verification (2026-12-22)
+
+- Exact released runtime commit: `22171fbf019b2b90b5eef7372da0349388e32e3b`. The current post-release documentation does not alter that tag or its assets.
+- Windows Python 3.12: 78 tests passed, 3 symbolic-link creation tests skipped due to unavailable privileges; no failures. Linux Python 3.12: all 81 tests passed.
+- A credential-free live Windows CLI search returned the public project and discovery pinned the RC10 commit. A separate disposable fixture verified staging, incorrect digest refusal before any write, matching test digest installation and managed manifest verification. [Captured 30-second demo](demo/README.md).
+- RC10 macOS, complete hosted CI matrix and model-driven native host activation remain gates, not achievements.

@@ -1,5 +1,5 @@
-> **Latest public release candidate: [v1.0.0-rc.9](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.9)** · [Website](https://reallabsprojects.github.io/real-skill-founder/) · [فارسی](README.fa.md)
-> This private RC10 candidate incorporates the tagged RC9 improvements and additional filesystem preflight checks. For the last publicly distributed version, use the RC9 link above. RC10 is not stable or publicly released.
+> **Latest public pre-release: [v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [Website](https://reallabsprojects.github.io/real-skill-founder/) · [فارسی](README.fa.md)
+> Review-first, not stable; no claim of automatic host activation.
 
 # RealSkillFounder
 
@@ -11,6 +11,16 @@ Review-first meta-skill and Python CLI for discovering public GitHub Agent Skill
 
 ## About
 Created by **Amir Mirbagheri** · **Real Labs**. Run `python real-skill-founder/scripts/rsf.py about` for machine-readable credits and version.
+
+## Try RC10
+
+[Skill ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [Source ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [SHA-256 checksums](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+
+![30-second RC10 CLI walkthrough: live search and disposable fixture installation](docs/demo/rsf-rc10-cli.gif)
+
+The 30-second walkthrough renders actual Windows CLI output: anonymous GitHub search, pinned discovery, local sample review, an intentionally wrong digest refused, matching test approval, and manifest verification in a disposable project. It does not install a third-party skill or activate a host. [Demo details](docs/demo/README.md).
+
+**Verified:** Linux Python 3.12: 81 tests passed. Windows Python 3.12: 78 passed, 3 skipped because symbolic-link creation was unavailable; no failures. RC10 native macOS and model-driven host activation are not verified.
 
 ## Quick start
 Requires Python 3.10+ and a virtual environment. From extracted source:
@@ -36,7 +46,7 @@ Import the `real-skill-founder/` folder in an Agent Skills-compatible host, or u
 - Industrial Intelligence identity, bilingual GitHub Pages landing page, CI workflow and release documentation.
 
 ## Limitations
-This is a release candidate, not a certified security product. Ranking is lexical; binary packages, automatic dependency execution and global/account writes are not supported. The regression suite uses local fixtures. Separate live GitHub discovery and search passed on Linux and Windows; Codex listed the packaged skill in an isolated Linux test. Model-driven activation, other native hosts, optional MCP wire integration and GitHub Actions are unverified. Use trusted single-writer workspaces; checks do not protect against a hostile concurrent filesystem writer, forged local records or all prompt injections. A digest binds data, not human identity. Review licenses before redistribution. The original source code in this candidate is under MIT, copyright 2026 Amir Mirbagheri. Third-party dependencies and skills keep their own terms; brand assets and marks are excluded. Check GitHub Releases for published candidates.
+This is a release candidate, not a certified security product. Ranking is lexical; binary packages, automatic dependency execution and global/account writes are not supported. The regression suite uses local fixtures. Separate live GitHub discovery and search passed on Linux and Windows; Codex listed the packaged skill in an isolated Linux test. Model-driven activation, other native hosts, optional MCP wire integration and complete RC10 hosted CI are unverified. Use trusted single-writer workspaces; checks do not protect against a hostile concurrent filesystem writer, forged local records or all prompt injections. A digest binds data, not human identity. Review licenses before redistribution. The original source code in this candidate is under MIT, copyright 2026 Amir Mirbagheri. Third-party dependencies and skills keep their own terms; brand assets and marks are excluded. Check GitHub Releases for published candidates.
 
 [Persian guide](README.fa.md) · [Compatibility](docs/COMPATIBILITY.md) · [Security](SECURITY.md) · [QA](docs/QA.md) · [Release](docs/RELEASE.md) · [Identity](brand/IDENTITY.md)
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.0-rc.10 (private candidate)
+## v1.0.0-rc.10 (public pre-release)
 
 - Reconcile main with tagged RC9 and preserve the existing public release history.
 - Reject Windows reserved console device names and filesystem redirection in staging, review, approval, install, inventory and lifecycle paths before mutation. The Windows reparse check uses portable lstat metadata, not Python 3.12-only junction APIs.

@@ -1,10 +1,20 @@
-> **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.9](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.9)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/)
-> نامزد خصوصی RC10 شامل بهبودهای RC9 و کنترل مسیر پیش از تأیید است. آخرین بستهٔ عمومی همان RC9 است؛ این نسخه هنوز پایدار یا عمومی نیست.
+> **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/fa/) · [English](README.md)
+> این نسخه پایدار نیست و فعال‌سازی خودکار در محیط مقصد هنوز تأیید نشده است.
 
 # RealSkillFounder — ریل اسکیل فاندر
 ساختهٔ **امیر میرباقری** از **Real Labs**.
 
 محصول Real Labs برای پیدا کردن، بررسی و مدیریت اسکیل‌های هوش مصنوعی. نسخهٔ ۱٫۰٫۰ RC10 نامزد انتشار است، نه نسخهٔ پایدار.
+
+## دریافت و دموی RC10
+
+[بستهٔ اسکیل](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [کد منبع](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [هش SHA-256](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+
+![دموی ۳۰ ثانیه‌ای فرآیند واقعی RC10 روی خط فرمان](docs/demo/rsf-rc10-cli.gif)
+
+دمو از خروجی واقعی خط فرمان ویندوز ساخته شده است: جست‌وجوی عمومی GitHub، شناسایی کامیت دقیق، بررسی اسکیل محلی نمونه، رد هش نادرست، تأیید آزمایشی درست و بررسی نصب در پروژهٔ موقت. هیچ اسکیل شخص ثالث نصب نشده و فعال‌سازی در میزبان ادعا نمی‌شود. [جزئیات دمو](docs/demo/README.md).
+
+**نتیجهٔ آزمون:** لینوکس با Python 3.12: هر ۸۱ آزمون موفق؛ ویندوز با Python 3.12: ۷۸ موفق و ۳ آزمون به علت امکان‌نداشتن ساخت لینک نمادین اجرا نشدند؛ بدون شکست. آزمون بومی RC10 در مک و فعال‌سازی واقعی میزبان هنوز تأیید نشده است.
 
 در پوشهٔ سورس با Python 3.10 یا جدیدتر، محیط مجازی بسازید و پس از فعال‌سازی آن اجرا کنید:
 
