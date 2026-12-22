@@ -33,3 +33,12 @@ Push and PR keep the six-job matrix (Linux, Windows, macOS ARM, Python 3.10/3.12
 - Windows Python 3.12: 78 tests passed, 3 symbolic-link creation tests skipped due to unavailable privileges; no failures. Linux Python 3.12: all 81 tests passed.
 - A credential-free live Windows CLI search returned the public project and discovery pinned the RC10 commit. A separate disposable fixture verified staging, incorrect digest refusal before any write, matching test digest installation and managed manifest verification. [Captured 30-second demo](demo/README.md).
 - RC10 macOS, complete hosted CI matrix and model-driven native host activation remain gates, not achievements.
+
+
+## RC10 hosted test fixture correction (2026-12-22)
+
+The exact public runtime tag [run 51043311508](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51043311508) passed both Ubuntu jobs (Python 3.10/3.12). Both Windows jobs ran all 81 tests, with 80 passing and one failing assertion in the same simulated path-redirection test ([3.10 log](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51043311508/job/157596694492#step:5:95), [3.12 log](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51043311508/job/157596694793#step:5:95)). Both macOS jobs were cancelled without execution; macOS remains unverified.
+
+The simulated test matched the original temporary directory spelling even though the runtime correctly canonicalizes the project path before checking its target. The test-only main correction explicitly exercises an alias, matches the canonical target and verifies the simulated redirection probe was called. This reproduced the fixture problem and preserves the actual rejection assertion. No released runtime code, tag or ZIP was changed.
+
+After the fixture correction: Linux Python 3.12 all 81 passed; native Windows Python 3.12: 78 passed, three real symlink-creation cases skipped as unavailable, no failures. Corrected hosted CI results are pending; the old release run remains historical.

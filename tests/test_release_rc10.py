@@ -64,9 +64,17 @@ class SafetyRegressions(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); stage=root/'stage'; project=root/'project'; project.mkdir()
             r.stage(stage,{'SKILL.md':GOOD},SOURCE)
+            # The runtime canonicalizes the project before checking target paths.
+            # Hosted Windows temp paths may use aliases; explicitly exercise one
+            # here and match the canonical path so the simulated reparse point
+            # really reaches the rejection branch on every platform.
+            alias=project/'..'/'project'
+            canonical=project.resolve(strict=True)
+            self.assertEqual(alias.resolve(strict=True),canonical)
             original=r.redirected
-            with patch.object(r,'redirected',side_effect=lambda p: p==project/'.agents' or original(p)):
-                with self.assertRaises(r.Failure): r.approval_request(stage,project,'codex')
+            with patch.object(r,'redirected',side_effect=lambda p: p==canonical/'.agents' or original(p)) as probe:
+                with self.assertRaises(r.Failure): r.approval_request(stage,alias,'codex')
+                probe.assert_any_call(canonical/'.agents')
             self.assertFalse((project/'.agents').exists())
 
     def test_bad_tree_provider_response(self):
