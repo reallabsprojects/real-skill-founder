@@ -17,3 +17,11 @@ Persian summary: لینوکس ۶۲ آزمون موفق؛ ویندوز ۶۱ مو�
 In [RC7 Tests #5](https://github.com/reallabsprojects/real-skill-founder/actions/runs/49150636125), both macOS jobs were never acquired by hosted runners. This was an infrastructure failure, not a macOS application pass or fail. GitHub also reported an internal server error.
 
 Push and PR keep the six-job matrix (Linux, Windows, macOS ARM, Python 3.10/3.12). If the ARM runner does not acquire a job, retry at the same commit, or dispatch **Tests** for the same commit with `macos-15-intel`, where available. Record the runner architecture in release notes: an Intel pass does not certify Apple Silicon. Keep pending gates explicit and avoid repeated retries while capacity is constrained.
+
+## Private RC10 check (2026-12-22)
+
+- Current public main was RC7 runtime with RC9 download notices. The isolated candidate merges the exact RC9 tag into current main without modifying the public history.
+- 81 offline tests pass locally on Linux Python 3.12.16; previous RC9 merged baseline passed 72. New checks cover preflight, filesystem redirection, reserved device names, incomplete metadata, malformed trees and regular-file-only discovery.
+- Windows reparse metadata behavior is covered in synthetic fixtures; actual RC10 Windows and macOS/Junction behavior is not yet verified.
+- Historical public main CI run [51027444044](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51027444044) completed Ubuntu and Windows on Python 3.10/3.12 successfully; both macOS jobs were cancelled with no executed steps. This is not a macOS application pass or fail. RC10 must run its own matrix.
+- Model-driven activation and optional MCP wire integration remain unverified.

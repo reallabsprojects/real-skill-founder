@@ -11,18 +11,18 @@ def location(r, project, agent, name, create=False, archive=False):
     p=project.resolve(strict=True); r.need(p.is_dir(),'Project directory required')
     parts=('.rsf-vault/'+agent if archive else r.TARGETS[agent]).split('/')
     for part in parts:
-        p=p/part; r.need(not p.is_symlink() and not getattr(p,'is_junction',lambda:False)(),'Symlink prohibited')
+        p=p/part; r.need(not r.redirected(p),'Symlink prohibited')
         if create: p.mkdir(exist_ok=True)
         if p.exists(): r.need(p.is_dir(),'Invalid directory')
     return p/name
 
 def snapshot(r, path):
-    r.need(path.is_dir() and not path.is_symlink() and not getattr(path,'is_junction',lambda:False)(),'Managed skill not found')
+    r.need(path.is_dir() and not r.redirected(path),'Managed skill not found')
     rec=path/RECORD
-    r.need(rec.is_file() and not rec.is_symlink() and rec.stat().st_size<=r.MAX_FILE,'Managed record missing')
+    r.need(not r.redirected(rec) and rec.is_file() and rec.stat().st_size<=r.MAX_FILE,'Managed record missing')
     record=json.loads(rec.read_text(encoding='utf-8')); files={}; total=0
     for p in path.rglob('*'):
-        r.need(not p.is_symlink() and not getattr(p,'is_junction',lambda:False)(),'Symlink prohibited')
+        r.need(not r.redirected(p),'Symlink prohibited')
         if p==rec: continue
         rel=p.relative_to(path).as_posix(); r.safe_path(rel)
         if p.is_dir(): continue
@@ -44,9 +44,9 @@ def action(r,project,agent,name,operation,stage=None,archive_id=None,approve=Non
     dest=location(r,project,agent,name); vault=location(r,project,agent,name,archive=True)
     if operation=='restore':
         r.need(isinstance(archive_id,str) and __import__('re').fullmatch(r'[0-9a-f]{32}',archive_id),'Invalid archive ID')
-        r.need(not vault.is_symlink() and not getattr(vault,'is_junction',lambda:False)(),'Symlink prohibited')
+        r.need(not r.redirected(vault),'Symlink prohibited')
         old=vault/archive_id; current,record=snapshot(r,old)
-        r.need(not dest.exists() and not dest.is_symlink(),'Destination already exists')
+        r.need(not dest.exists() and not r.redirected(dest),'Destination already exists')
     else:
         old=dest; current,record=snapshot(r,old)
     r.need(current['metadata']['name']==name and record['approval']['destination']==str(dest) and record['approval']['agent']==agent,'Managed record destination mismatch')
@@ -64,18 +64,18 @@ def action(r,project,agent,name,operation,stage=None,archive_id=None,approve=Non
         location(r,project,agent,name,create=True); old.rename(dest)
         return {'restored':str(dest),'activation':'not verified'}
     vault=location(r,project,agent,name,create=True,archive=True)
-    r.need(not vault.is_symlink() and not getattr(vault,'is_junction',lambda:False)(),'Symlink prohibited'); vault.mkdir(exist_ok=True)
-    aid=uuid.uuid4().hex; backup=vault/aid; r.need(not backup.exists(),'Archive collision'); dest.rename(backup)
+    r.need(not r.redirected(vault),'Symlink prohibited'); vault.mkdir(exist_ok=True)
+    aid=uuid.uuid4().hex; backup=vault/aid; r.need(not backup.exists() and not r.redirected(backup),'Archive collision'); dest.rename(backup)
     if operation=='remove': return {'quarantined':str(backup),'archive_id':aid,'deleted':False}
     try:
         install_digest=r.sha(r.canonical(r.approval_payload(new,project,agent)))
         result=r.install(stage,project,agent,install_digest)
     except Exception:
-        if not dest.exists() and not dest.is_symlink(): backup.rename(dest)
+        if not dest.exists() and not r.redirected(dest): backup.rename(dest)
         raise
     return {**result,'previous_archive_id':aid,'previous_backup':str(backup)}
 
 def archives(r,project,agent,name):
-    vault=location(r,project,agent,name,archive=True); r.need(not vault.is_symlink() and not getattr(vault,'is_junction',lambda:False)(),'Symlink prohibited')
+    vault=location(r,project,agent,name,archive=True); r.need(not r.redirected(vault),'Symlink prohibited')
     if not vault.exists(): return []
-    return [{'archive_id':p.name,'source':snapshot(r,p)[0]['source']} for p in sorted(vault.iterdir()) if not p.is_symlink() and not getattr(p,'is_junction',lambda:False)() and p.is_dir() and __import__('re').fullmatch(r'[0-9a-f]{32}',p.name)]
+    return [{'archive_id':p.name,'source':snapshot(r,p)[0]['source']} for p in sorted(vault.iterdir()) if not r.redirected(p) and p.is_dir() and __import__('re').fullmatch(r'[0-9a-f]{32}',p.name)]

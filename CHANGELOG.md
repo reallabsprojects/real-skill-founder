@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0-rc.10 (private candidate)
+
+- Reconcile main with tagged RC9 and preserve the existing public release history.
+- Reject Windows reserved console device names and filesystem redirection in staging, review, approval, install, inventory and lifecycle paths before mutation. The Windows reparse check uses portable lstat metadata, not Python 3.12-only junction APIs.
+- Skip incomplete repository metadata without losing independent recommendations, reject malformed trees and omit symlink SKILL.md entries from discovery.
+- New offline safety and malformed-provider regressions; no native host activation claim.
+
 ## v1.0.0-rc.9 (candidate)
 
 - Recognize Persian and Arabic planning keywords with vowel marks or elongation in local discovery.

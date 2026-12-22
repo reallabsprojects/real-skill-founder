@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RealSkillFounder 1.0.0-rc.9: review-first public GitHub skill installer."""
+"""RealSkillFounder 1.0.0-rc.10: review-first public GitHub skill installer."""
 import argparse
 import base64
 import hashlib
@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import sys
 import unicodedata
 from datetime import datetime, timezone
@@ -21,10 +22,10 @@ from discovery import plan, rank
 import management
 import packs
 
-VERSION = '1.0.0-rc.9'
+VERSION = '1.0.0-rc.10'
 MAX_FILE, MAX_TOTAL, MAX_FILES = 1024*1024, 8*1024*1024, 128
 TARGETS = {'codex': '.agents/skills', 'claude': '.claude/skills', 'copilot': '.github/skills', 'generic': '.agents/skills', 'gemini': '.gemini/skills', 'cursor': '.cursor/skills', 'opencode': '.opencode/skills'}
-RESERVED = { 'CON','PRN','AUX','NUL', *(f'COM{i}' for i in range(1,10)), *(f'LPT{i}' for i in range(1,10)) }
+RESERVED = { 'CON','PRN','AUX','NUL','CONIN$','CONOUT$', *(f'COM{i}' for i in range(1,10)), *(f'LPT{i}' for i in range(1,10)) }
 PATTERNS = {
     'remote-shell-pipeline': r'\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b',
     'encoded-execution': r'\b(?:eval|exec)\s*\(\s*(?:base64\.|atob\()',
@@ -40,6 +41,15 @@ class NoRedirect(HTTPRedirectHandler):
 
 def need(condition, message):
     if not condition: raise Failure(message)
+def redirected(path):
+    """Reject all links/reparse points, including pre-3.12 Windows junctions."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    return (stat.S_ISLNK(info.st_mode) or
+            bool(getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT))
+
 def emit(value): print(json.dumps(value, ensure_ascii=True, indent=2, sort_keys=True))
 def sha(data): return hashlib.sha256(data).hexdigest()
 def canonical(value): return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(',', ':')).encode()
@@ -172,7 +182,10 @@ def list_tree(repo, ref):
     pinned=commit['sha']; need(bool(re.fullmatch(r'[0-9a-f]{40}',pinned)), 'Unexpected commit ID')
     tree_sha=commit['commit']['tree']['sha']; need(bool(re.fullmatch(r'[0-9a-f]{40}',tree_sha)), 'Unexpected tree ID')
     tree=api(base+'/git/trees/'+tree_sha,recursive='1'); need(not tree.get('truncated'),'GitHub tree truncated; choose smaller repository')
-    return base,pinned,tree['tree']
+    entries=tree.get('tree')
+    need(isinstance(entries,list) and all(isinstance(item,dict) and isinstance(item.get('path'),str)
+         and isinstance(item.get('type'),str) for item in entries),'GitHub tree was incomplete or unreadable. Retry later.')
+    return base,pinned,entries
 
 def remote_files(repo, ref, path):
     if path: safe_path(path)
@@ -198,10 +211,10 @@ def remote_files(repo, ref, path):
     return files,{'repository':repo,'commit':pinned,'path':path}
 
 def read_local(root):
-    need(root.is_dir() and not root.is_symlink() and not getattr(root,'is_junction',lambda:False)(),'Expected ordinary directory')
+    need(not redirected(root) and root.is_dir(),'Expected ordinary directory')
     files={}; total=0
     for p in root.rglob('*'):
-        need(not p.is_symlink() and not getattr(p,'is_junction',lambda:False)(),'Symlinks not supported')
+        need(not redirected(p),'Symlinks not supported')
         rel=p.relative_to(root).as_posix(); safe_path(rel)
         if p.is_dir(): continue
         need(p.is_file(),'Nonregular file')
@@ -225,8 +238,8 @@ def stage(out, files, source):
     return {'stage':str(out),'review_sha256':digest,**report,'status':'blocked' if report['blocked'] else 'manual-review-required'}
 
 def validated_stage(stage_dir):
-    need(stage_dir.is_dir() and not stage_dir.is_symlink() and not getattr(stage_dir,'is_junction',lambda:False)(),'Invalid stage directory')
-    report_path=stage_dir/'review.json'; need(report_path.is_file() and not report_path.is_symlink() and report_path.stat().st_size<=MAX_FILE,'Invalid review file')
+    need(not redirected(stage_dir) and stage_dir.is_dir(),'Invalid stage directory')
+    report_path=stage_dir/'review.json'; need(not redirected(report_path) and report_path.is_file() and report_path.stat().st_size<=MAX_FILE,'Invalid review file')
     report=json.loads(report_path.read_text(encoding='utf-8'))
     files=read_local(stage_dir/'skill'); current=review(files,report['source'])
     need(current==report,'Review mismatch; prepare again')
@@ -235,7 +248,14 @@ def validated_stage(stage_dir):
 
 def approval_payload(current, project, agent):
     project=project.resolve(strict=True); need(project.is_dir(),'Project directory required')
-    return {'review_sha256':sha(canonical(current)), 'agent':agent, 'project':str(project), 'destination':str(project/TARGETS[agent]/current['metadata']['name'])}
+    dest=project
+    for part in TARGETS[agent].split('/'):
+        dest=dest/part
+        need(not redirected(dest), 'Symlink or reparse destination prohibited')
+        if dest.exists(): need(dest.is_dir(), 'Invalid target directory')
+    dest=dest/current['metadata']['name']
+    need(not redirected(dest), 'Symlink or reparse destination prohibited')
+    return {'review_sha256':sha(canonical(current)), 'agent':agent, 'project':str(project), 'destination':str(dest)}
 
 def approval_request(stage_dir, project, agent):
     _,current=validated_stage(stage_dir)
@@ -249,8 +269,8 @@ def install(stage_dir, project, agent, approval):
     project=Path(payload['project'])
     dest=project
     for component in TARGETS[agent].split('/'):
-        dest=dest/component; need(not dest.is_symlink() and not getattr(dest,'is_junction',lambda:False)(),'Symlink target prohibited'); dest.mkdir(exist_ok=True); need(dest.is_dir(),'Invalid target directory')
-    dest=dest/current['metadata']['name']; dest.mkdir(exist_ok=False)
+        dest=dest/component; need(not redirected(dest),'Symlink target prohibited'); dest.mkdir(exist_ok=True); need(dest.is_dir(),'Invalid target directory')
+    dest=dest/current['metadata']['name']; need(not redirected(dest),'Symlink or reparse destination prohibited'); dest.mkdir(exist_ok=False)
     try:
         write_files(dest,files)
         (dest/'.real-skill-founder.json').write_text(json.dumps({'approval_sha256':digest,'approval':payload,'review':current},indent=2,ensure_ascii=True),encoding='utf-8')
@@ -262,17 +282,17 @@ def inventory(project, agent):
     project=project.resolve(strict=True); need(project.is_dir(),'Project directory required')
     root=project
     for part in TARGETS[agent].split('/'):
-        root=root/part; need(not root.is_symlink() and not getattr(root,'is_junction',lambda:False)(),'Symlink or junction target prohibited')
+        root=root/part; need(not redirected(root),'Symlink or junction target prohibited')
         if not root.exists(): return []
         need(root.is_dir(),'Invalid target directory')
     result=[]
     for folder in sorted(root.iterdir()):
         md=folder/'SKILL.md'
-        if folder.is_symlink() or getattr(folder,'is_junction',lambda:False)() or not folder.is_dir() or md.is_symlink() or not md.is_file(): continue
+        if redirected(folder) or not folder.is_dir() or redirected(md) or not md.is_file(): continue
         try:
             need(md.stat().st_size<=MAX_FILE,'Metadata too large')
             meta=skill_metadata(md.read_bytes()); result.append({**meta,'path':str(folder),'folder_matches':folder.name==meta['name']})
-        except (Failure,OSError,ValueError,yaml.YAMLError): continue
+        except (Failure,OSError,ValueError,TypeError,yaml.YAMLError,RecursionError): continue
     return result
 
 def inspect_candidates(query, limit):
@@ -282,7 +302,10 @@ def inspect_candidates(query, limit):
     candidates=[]; skipped=[]
     for repo in search_items(hits)[:limit]:
         if repo.get('private',True): continue
-        name=repo['full_name']
+        name=repo.get('full_name')
+        if not isinstance(name,str):
+            skipped.append({'reason':'GitHub repository metadata is incomplete'})
+            continue
         try:
             base,commit,tree=list_tree(name,None)
             paths=[i for i in tree if i.get('type')=='blob' and i.get('mode') in {'100644','100755'} and PurePosixPath(i['path']).name=='SKILL.md']
@@ -299,9 +322,9 @@ def inspect_candidates(query, limit):
                     need(not path or PurePosixPath(path).name==meta['name'],'Folder/name mismatch')
                     candidates.append({**meta,'repository':name,'commit':commit,'path':path})
                 except RateLimited: raise
-                except (Failure,ValueError,KeyError,yaml.YAMLError) as e: skipped.append({'repository':name,'path':item['path'],'reason':str(e)})
+                except (Failure,ValueError,KeyError,TypeError,yaml.YAMLError,RecursionError) as e: skipped.append({'repository':name,'path':item['path'],'reason':str(e)})
         except RateLimited: raise
-        except (Failure,ValueError,KeyError,yaml.YAMLError) as e: skipped.append({'repository':name,'reason':str(e)})
+        except (Failure,ValueError,KeyError,TypeError,yaml.YAMLError,RecursionError) as e: skipped.append({'repository':name,'reason':str(e)})
     return {'candidates':rank(query,candidates),'skipped':skipped,'incomplete':bool(hits.get('incomplete_results')) or bool(skipped),'scope':'bounded repository search; at most five metadata files per repository; not a full package review'}
 
 def main():
@@ -346,7 +369,7 @@ def main():
                 result=api('/search/repositories',q=a.query+' skill in:name,description,readme',per_page=20)
                 emit({'incomplete':result.get('incomplete_results'),'candidates':[{'repository':i['full_name'],'description':i['description'],'stars':i['stargazers_count'],'updated':i['pushed_at'],'url':i['html_url']} for i in search_items(result) if not i['private']]})
         elif a.cmd=='discover':
-            _,commit,tree=list_tree(a.repo,a.ref); emit({'repository':a.repo,'commit':commit,'skills':[i['path'] for i in tree if i['type']=='blob' and PurePosixPath(i['path']).name=='SKILL.md']})
+            _,commit,tree=list_tree(a.repo,a.ref); emit({'repository':a.repo,'commit':commit,'skills':[i['path'] for i in tree if i['type']=='blob' and i.get('mode') in {'100644','100755'} and PurePosixPath(i['path']).name=='SKILL.md']})
         elif a.cmd=='prepare':
             files,source=remote_files(a.repo,a.ref,a.path); emit(stage(a.out,files,source))
         elif a.cmd=='prepare-local': emit(stage(a.out,read_local(a.directory),{'local':str(a.directory.resolve()),'path':a.directory.name}))

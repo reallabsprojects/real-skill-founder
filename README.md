@@ -1,11 +1,11 @@
 > **Latest public release candidate: [v1.0.0-rc.9](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.9)** · [Website](https://reallabsprojects.github.io/real-skill-founder/) · [فارسی](README.fa.md)
-> Download the tagged release for RC9 Persian search improvements. The `main` source and guide below describe the RC7 baseline; do not treat them as the RC9 package.
+> This private RC10 candidate incorporates the tagged RC9 improvements and additional filesystem preflight checks. For the last publicly distributed version, use the RC9 link above. RC10 is not stable or publicly released.
 
 # RealSkillFounder
 
 ![RealSkillFounder](brand/assets/lockup.svg)
 
-**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.9
+**Find / Verify / Empower** · A Real Labs product · v1.0.0-rc.10
 
 Review-first meta-skill and Python CLI for discovering public GitHub Agent Skills, mapping capability gaps, comparing candidates and managing approved project-local installations. Formerly RealSkillX.
 
