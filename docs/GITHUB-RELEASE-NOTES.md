@@ -1,9 +1,9 @@
-# RealSkillFounder v1.0.0-rc.6 — release notes draft
+# RealSkillFounder v1.0.0-rc.10 — public pre-release
 
-**English:** This release candidate improves Persian recognition of privacy and data-protection requests and handles GitHub rate limits without automatically retrying. It preserves local suggestions when remote discovery is limited. The review-first workflow ties approvals to exact content and destination; it does not execute downloaded skills.
+**English:** RC10 improves filesystem preflight before installation, rejects reserved Windows device names and unsafe path redirection, and handles incomplete repository metadata and malformed trees. Downloaded skills are not automatically executed; approval remains specific to reviewed content and destination.
 
-**فارسی:** این نسخه تشخیص «حریم خصوصی» و «حفاظت از داده‌ها» را در درخواست فارسی بهتر می‌کند. در صورت محدودیت GitHub، جست‌وجوی همان نوبت متوقف می‌شود و پیشنهادهای محلی باقی می‌مانند. نصب بسته به بررسی فایل‌ها و تأیید بسته و مقصد نیاز دارد. اسکیل دریافتی خودکار اجرا نمی‌شود.
+**فارسی:** RC10 بررسی مسیر پیش از نصب، تشخیص نام‌های رزروشده و تغییر مسیر ناخواسته در ویندوز و مدیریت داده‌های ناقص مخزن را تقویت می‌کند. اسکیل دریافتی خودکار اجرا نمی‌شود و تأیید کاربر به فایل بررسی‌شده و مقصد همان نصب محدود است.
 
-Linux: 62 pass. Windows: 61 pass, one symlink case not run. Live GitHub discovery and search passed on both. Isolated Linux Codex listed the skill. Initial private CI passed both Linux jobs and the live public-read smoke. Two fixture-only path comparisons exposed platform aliases on macOS and Windows; these fixtures now compare paths from a canonical scratch root. The patched CI matrix must be checked on the exact release commit. macOS host activation, integrated MCP and other actual hosts are not verified.
+Linux Python 3.12: 81 passed. Native Windows Python 3.12: 78 passed, three symlink-creation checks skipped. macOS hosted runner capacity prevented verification. Model-driven activation and MCP integration remain unverified. Not stable or a security certification.
 
-Pre-release only. Include only authorized files and link the exact uploaded assets after publication.
+[RC10 release and downloads](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10) · [QA](QA.md) · [License scope](RIGHTS-AND-LICENSE.md). The original commit-pinned snapshot includes separately reserved artwork. MIT applies to authored code and developer documents only.

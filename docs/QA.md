@@ -1,4 +1,8 @@
-# QA — v1.0.0-rc.6
+# QA — v1.0.0-rc.10
+
+Current RC10 evidence is below. The following RC6 section is retained as historical evidence only.
+
+## Historical RC6 baseline
 Evidence applies to unchanged RC6 runtime and packaged skill. Publication staging updates documentation and CI configuration, not runtime files.
 
 | Check | Result | Scope |
@@ -41,4 +45,12 @@ The exact public runtime tag [run 51043311508](https://github.com/reallabsprojec
 
 The simulated test matched the original temporary directory spelling even though the runtime correctly canonicalizes the project path before checking its target. The test-only main correction explicitly exercises an alias, matches the canonical target and verifies the simulated redirection probe was called. This reproduced the fixture problem and preserves the actual rejection assertion. No released runtime code, tag or ZIP was changed.
 
-After the fixture correction: Linux Python 3.12 all 81 passed; native Windows Python 3.12: 78 passed, three real symlink-creation cases skipped as unavailable, no failures. Corrected hosted CI results are pending; the old release run remains historical.
+After the fixture correction: Linux Python 3.12 all 81 passed; native Windows Python 3.12: 78 passed, three real symlink-creation cases skipped as unavailable, no failures. Corrected hosted CI results are recorded below; the old release run remains historical.
+
+## RC10 independent recheck (2026-12-24)
+
+- Exact tag source and code/docs-only derivative each passed 81 local Linux tests. Exact Skill ZIP passed a separate disposable fixture CLI review, target/digest rejection, explicit test approval, install, tamper detection and recovery. No real host was launched.
+- The current main [Tests run](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51590113117) produced Linux/Windows job artifacts. GitHub reported internal server error and both macOS runners could not be acquired; this is an infrastructure limitation, not an observed macOS product failure or pass.
+- Original source/skill and checksum raw URLs returned their expected bytes. Their exact original hashes are in the immutable manifest linked from [release](RELEASE.md). The source snapshot contains separately reserved identity artwork.
+
+- Independent Windows anonymous native downloads verified: code/docs-only source 54,402 bytes (SHA-256 43e0de3faa4c9787801bfccbde5cc499ad5ff6755dc993c9c699583227c34b70), Skill 18,984 bytes (2f59a174c35fc459e64a9c40a499c66c075cc33d981571e6090b0d64718a5dfe), manifest 220 bytes (b7adeed84bf46148c162b54761006f7dcbf6451e38b6706d1a31d06d83f52bff). All matched staged hashes. This evidence is not a publisher signature.
