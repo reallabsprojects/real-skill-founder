@@ -26,6 +26,8 @@ python real-skill-founder/scripts/rsf.py pack "طراحی رابط کاربری"
 
 جست‌وجوی آنلاین اختیاری است؛ برای فعال‌کردن آن `--online` بزنید و به‌جای اطلاعات محرمانهٔ پروژه از کلیدواژه‌های عمومی استفاده کنید. اگر GitHub درخواست‌ها را محدود کند، برنامه جست‌وجوی همان نوبت را متوقف می‌کند و پیشنهادهای محلی را نگه می‌دارد. [راهنمای دستورات](real-skill-founder/references/usage.md) مسیر بررسی فایل‌ها، تأیید بسته و مقصد، و نصب را توضیح می‌دهد. برنامه خودش کد اسکیل دانلودی را اجرا نمی‌کند. پرامپت قابل‌حمل به معنی نصب بومی نیست.
 
+برای تمرین آفلاین، [نمونهٔ محلی و یک‌بارمصرف](real-skill-founder/references/usage.md#offline-rc10-walkthrough-disposable-local-fixture) را در پوشهٔ جداگانه بسازید. نام پوشه باید با `name` اسکیل یکی باشد. پس از بررسی فایل‌ها و تأیید صریح مقصد، مقدار `approval_sha256` (نه `review_sha256`) را برای نصب وارد کنید؛ `manifest-matches` فقط صحت فایل‌ها را تأیید می‌کند، نه فعال‌سازی میزبان.
+
 [گزارش آزمون](docs/QA.md) · [جدول سازگاری](docs/COMPATIBILITY.md) · [مسیر انتشار](docs/PUBLISH-FIRST-FA.md) · [مجوز MIT](LICENSE) · [محدودهٔ حقوق و مجوز](docs/RIGHTS-AND-LICENSE.md)
 
 [Release readiness checklist / چک‌لیست انتشار و وضعیت آزمون‌ها](RELEASE_CHECKLIST.md)

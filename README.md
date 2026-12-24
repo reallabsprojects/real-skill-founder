@@ -36,6 +36,8 @@ python real-skill-founder/scripts/rsf.py pack "React design and testing" --onlin
 
 Import the `real-skill-founder/` folder in an Agent Skills-compatible host, or use the [portable prompt](portable/UNIVERSAL-PROMPT.md) in other chat models. Follow the [CLI guide](real-skill-founder/references/usage.md) for staging, reviewing, approving and installing exact source revisions. No candidate code executes automatically. The CLI writes files; native host activation is separate.
 
+For a token-free practice run, use the [disposable local fixture walkthrough](real-skill-founder/references/usage.md#offline-rc10-walkthrough-disposable-local-fixture). It explains where to read the review, which digest to approve, and how to verify the installed files without launching a host.
+
 ## What's included
 - Local Persian/English capability planning, bounded shortlist generation, lexical relevance ranking and inventory.
 - GitHub metadata discovery and commit-pinned text package staging, Git blob checks and SHA-256 manifest.

@@ -29,6 +29,33 @@ For a root skill omit --path. For local folder use prepare-local. `search` offer
 
 Project-directory writes are implemented and tested locally; actual activation inside hosts is not tested. See repository `docs/COMPATIBILITY.md` for sources and `portable/` for the prompt-only mode. A digest binds bytes and target, not human identity; the caller must obtain approval.
 
+## Offline RC10 walkthrough (disposable local fixture)
+
+Use a fresh directory, separate from your real project and host skill folders. In a shell (POSIX example), from the extracted source root:
+
+```sh
+mkdir -p qa-local/demo-fixture qa-local/project
+cat > qa-local/demo-fixture/SKILL.md <<'EOF'
+---
+name: demo-fixture
+description: Harmless local installation test
+license: MIT
+---
+Read this sample text; do not execute commands.
+EOF
+python real-skill-founder/scripts/rsf.py prepare-local qa-local/demo-fixture --out qa-local/review
+python real-skill-founder/scripts/rsf.py approval qa-local/review --project qa-local/project --agent codex
+```
+
+The folder name must match the `name` in `SKILL.md`; the staging output must not already exist. Review the fixture, staged files and `review.json` manually. Check the exact `destination` in the second command, then obtain explicit human approval for that review and destination. Only then copy **`approval_sha256`** (not `review_sha256`) into the next command:
+
+```sh
+python real-skill-founder/scripts/rsf.py install qa-local/review --project qa-local/project --agent codex --approve APPROVAL_SHA256
+python real-skill-founder/scripts/rsf.py verify demo-fixture --project qa-local/project --agent codex
+```
+
+Expected: installation below `qa-local/project/.agents/skills/demo-fixture` and `status: manifest-matches`. A wrong digest or changed target must fail; the same fixture cannot overwrite an existing skill. `activation: not verified` is correct: no host is launched. This offline workflow needs no GitHub token or network search. Keep the test folder separate, and use a newly named disposable directory for a repeat run. A digest binds the review and target, not the person's identity.
+
 ## Release candidate lifecycle
 ```sh
 python real-skill-founder/scripts/rsf.py pack "React design" --project . --agent codex
