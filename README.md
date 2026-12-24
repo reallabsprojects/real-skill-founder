@@ -14,7 +14,9 @@ Created by **Amir Mirbagheri** · **Real Labs**. Run `python real-skill-founder/
 
 ## Try RC10
 
-[Skill ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [Source ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [SHA-256 checksums](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+[Skill ZIP](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [Code & docs ZIP (artwork omitted)](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-CodeDocs-Source.zip) · [SHA-256 checksums](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+
+Original immutable raw snapshot (brand artwork is not MIT): [Skill ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [Full source snapshot (brand artwork excluded from MIT)](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [SHA-256 checksums](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
 
 ![30-second RC10 CLI walkthrough: live search and disposable fixture installation](docs/demo/rsf-rc10-cli.gif)
 

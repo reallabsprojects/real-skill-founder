@@ -15,7 +15,7 @@
 - [x] Tag and public download identity / تطبیق تگ و فایل: `v1.0.0-rc.10`; public release API identifies it as a prerelease. README identifies the current release; website and release page returned HTTP 200 on this audit. Review all labels again for each new build.
 - [x] Recorded QA and limits / گزارش آزمون و محدودیت: Linux Python 3.12: 81 tests; Windows 78 passed, 3 symlink skips; main fixture-only correction passed four Windows/Linux hosted jobs; both macOS jobs were cancelled without a runner in two attempts ([CI](https://github.com/reallabsprojects/real-skill-founder/actions/runs/51049681910)). / میزبان واقعی و macOS نسخهٔ RC10 تأیید نشده.
 - [ ] Clean installation/upgrade/rollback or supported portable/host startup / نصب و ارتقا و بازگردانی کامل: only the checks documented above are evidenced; complete outstanding product-specific gates below.
-- [ ] Direct release assets, SHA-256 manifest and downloads / پیوست ریلیز و هش: Immutable raw download links in release notes; native release assets absent / لینک ثابت در توضیحات؛ پیوست مستقیم هنوز ندارد. A checksum is not a publisher signature; see links below. Retest exact bytes and manifest before new release.
+- [x] Direct release assets, SHA-256 manifest and downloads / پیوست ریلیز و هش: All three native release assets independently downloaded on Windows and matched the staged SHA-256 digests. Original immutable raw links remain below. / هر سه پیوست مستقیم با دانلود ناشناس ویندوز و هش تطبیق داده شدند. A checksum is not a publisher signature; see links below. Retest exact bytes and manifest before new release.
 - [x] Visual evidence is scoped / تصویر و دمو: The CLI demonstration illustrates review and approval; do not imply real host activation or certified security. / دمو مسیر تایید است، نه گواهی امنیت.
 - [x] License and third-party rights are documented / حقوق و مجوز: [MIT code](LICENSE), [rights and scope](docs/RIGHTS-AND-LICENSE.md); skills, dependencies and brand assets retain separate terms.
 - [x] Existing project guides and support / راهنما، مستندات و گزارش مشکل: [QA](docs/QA.md), [release](docs/RELEASE.md), [security](SECURITY.md), [compatibility](docs/COMPATIBILITY.md), [changelog](CHANGELOG.md). Issue templates exist. Creator: Amir Mirbagheri · Real Labs.
@@ -24,7 +24,13 @@
 
 ## Versioned downloads / دانلود و صحت فایل
 
-Immutable raw download links in release notes; native release assets absent / لینک ثابت در توضیحات؛ پیوست مستقیم هنوز ندارد
+All three native release assets independently downloaded on Windows and matched the staged SHA-256 digests. Original immutable raw links remain below. / هر سه پیوست مستقیم با دانلود ناشناس ویندوز و هش تطبیق داده شدند.
+
+- [Skill ZIP](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-Skill.zip) — Windows anonymous GET, matching SHA-256
+- [Code/docs source ZIP](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-CodeDocs-Source.zip) — Windows anonymous GET, matching SHA-256
+- [SHA-256 manifest](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt) — Windows anonymous GET, matching staged bytes
+
+Historical original snapshot (includes separately reserved artwork):
 
 - [Skill ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) — HTTP 200 on audit
 - [Source ZIP](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) — HTTP 200 on audit
@@ -34,7 +40,7 @@ Immutable raw download links in release notes; native release assets absent / ل
 
 - [ ] Verify macOS matrix and record exact commit/run, remaining real Codex/Claude/Gemini host checks and optional MCP checks separately. / تست macOS و میزبان واقعی.
 - [ ] Check tampered plans, symlinks/junctions, reserved names, stale approvals, malware/credential exclusion, rollback and dry-run in isolated workspace. / مسیر امن و بازیابی.
-- [ ] Attach the exact RC10 packages and checksum as native release assets; preserve raw immutable links. / پیوست مستقیم بسته‌ها.
+- [x] Verified the attached RC10 code/docs-only source, Skill ZIP and checksum via anonymous Windows downloads; preserved immutable raw links. / دانلود ناشناس و تطبیق هش پیوست‌های جدید تأیید شد.
 
 ## Required for every next release / الزامات هر انتشار بعدی
 

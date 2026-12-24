@@ -1,4 +1,4 @@
-> **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/fa/) · [English](README.md)
+> **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/#fa) · [English](README.md)
 > این نسخه پایدار نیست و فعال‌سازی خودکار در محیط مقصد هنوز تأیید نشده است.
 
 # RealSkillFounder — ریل اسکیل فاندر
@@ -8,7 +8,9 @@
 
 ## دریافت و دموی RC10
 
-[بستهٔ اسکیل](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [کد منبع](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [هش SHA-256](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+[بستهٔ اسکیل](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [کد و مستندات (بدون نشان‌های بصری)](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-CodeDocs-Source.zip) · [چک‌سام SHA-256](https://github.com/reallabsprojects/real-skill-founder/releases/download/v1.0.0-rc.10/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
+
+پیوند تاریخی ثابت (بستهٔ کامل شامل هویت بصری خارج از MIT): [بستهٔ اسکیل](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Skill.zip) · [تصویر کامل منبع (نشان‌های بصری خارج از MIT)](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-Source.zip) · [هش SHA-256](https://raw.githubusercontent.com/reallabsprojects/real-skill-founder/4297f2468e8bc6e44655dc3806a6f30325e6af8d/release-assets/RealSkillFounder-1.0.0-rc.10-SHA256SUMS.txt)
 
 ![دموی ۳۰ ثانیه‌ای فرآیند واقعی RC10 روی خط فرمان](docs/demo/rsf-rc10-cli.gif)
 
