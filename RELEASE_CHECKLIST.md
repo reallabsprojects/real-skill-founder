@@ -1,4 +1,11 @@
 # Release checklist · RealSkillFounder
+
+## Current main and release scope - 2026-12-27
+
+v1.0.0-rc.10 prerelease (source and skill). Main documentation/CI commit [5fe493726eb6f74ffb384b7ddb31f476c968347a](https://github.com/reallabsprojects/real-skill-founder/commit/5fe493726eb6f74ffb384b7ddb31f476c968347a); not a new release. 81 offline Linux tests passed locally on this exact commit. GitHub Tests run 52123013014: four Ubuntu/Windows Python 3.10/3.12 jobs succeeded, two macOS15 jobs still queued at check time. Live GitHub smoke run 52123012984 succeeded. [Tests](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52123013014) · [Live smoke](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52123012984).
+
+[95-control Real Labs release evidence register](docs/RELEASE_STANDARD_V2.md) and [support/recovery](docs/SUPPORT.md). Historical checklist below is preserved; references labelled current in older dated records refer to those historical snapshots. Keep unfinished P0 gates open.
+
 # چک‌لیست انتشار
 
 [Real Labs master checklist](https://github.com/reallabsprojects/reallabsprojects/blob/main/RELEASE_CHECKLIST.md) · [Current public release](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10) · [Website](https://reallabsprojects.github.io/real-skill-founder/)
