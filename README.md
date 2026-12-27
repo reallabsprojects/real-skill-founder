@@ -61,3 +61,6 @@ This is a release candidate, not a certified security product. Ranking is lexica
 [GitHub-first publishing guide (Persian)](docs/PUBLISH-FIRST-FA.md).
 
 [Release readiness checklist / چک‌لیست انتشار و وضعیت آزمون‌ها](RELEASE_CHECKLIST.md)
+
+### Optional authenticated discovery
+The default for public discovery is anonymous. If GitHub requires authentication for a chosen read-only request, use a dedicated, short-lived, minimally privileged token; never use broad private-repository or write access. Set GITHUB_TOKEN only in a secure temporary process environment, never in source, chat, command arguments or logs. Review [security and token handling](SECURITY.md#optional-github-access-token). Offline fixture tests require no token.

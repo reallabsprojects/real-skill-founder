@@ -50,6 +50,14 @@ def redirected(path):
     return (stat.S_ISLNK(info.st_mode) or
             bool(getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT))
 
+def single_link_file_info(path, message='Nonregular file'):
+    # lstat avoids following symlinks. Link count catches aliases to another
+    # filesystem entry even when neither entry is itself a symlink.
+    info = path.lstat()
+    need(stat.S_ISREG(info.st_mode) and not redirected(path), message)
+    need(info.st_nlink == 1, 'Hard-linked file prohibited')
+    return info
+
 def emit(value): print(json.dumps(value, ensure_ascii=True, indent=2, sort_keys=True))
 def sha(data): return hashlib.sha256(data).hexdigest()
 def canonical(value): return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(',', ':')).encode()
@@ -217,8 +225,7 @@ def read_local(root):
         need(not redirected(p),'Symlinks not supported')
         rel=p.relative_to(root).as_posix(); safe_path(rel)
         if p.is_dir(): continue
-        need(p.is_file(),'Nonregular file')
-        size=p.stat().st_size; total+=size
+        size=single_link_file_info(p).st_size; total+=size
         need(size<=MAX_FILE and total<=MAX_TOTAL and len(files)<MAX_FILES,'Bundle exceeds limits')
         files[rel]=p.read_bytes()
     return files
@@ -239,7 +246,8 @@ def stage(out, files, source):
 
 def validated_stage(stage_dir):
     need(not redirected(stage_dir) and stage_dir.is_dir(),'Invalid stage directory')
-    report_path=stage_dir/'review.json'; need(not redirected(report_path) and report_path.is_file() and report_path.stat().st_size<=MAX_FILE,'Invalid review file')
+    report_path=stage_dir/'review.json'
+    need(single_link_file_info(report_path, 'Invalid review file').st_size<=MAX_FILE,'Invalid review file')
     report=json.loads(report_path.read_text(encoding='utf-8'))
     files=read_local(stage_dir/'skill'); current=review(files,report['source'])
     need(current==report,'Review mismatch; prepare again')
@@ -290,7 +298,7 @@ def inventory(project, agent):
         md=folder/'SKILL.md'
         if redirected(folder) or not folder.is_dir() or redirected(md) or not md.is_file(): continue
         try:
-            need(md.stat().st_size<=MAX_FILE,'Metadata too large')
+            need(single_link_file_info(md).st_size<=MAX_FILE,'Metadata too large')
             meta=skill_metadata(md.read_bytes()); result.append({**meta,'path':str(folder),'folder_matches':folder.name==meta['name']})
         except (Failure,OSError,ValueError,TypeError,yaml.YAMLError,RecursionError): continue
     return result

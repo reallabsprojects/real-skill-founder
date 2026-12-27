@@ -19,14 +19,14 @@ def location(r, project, agent, name, create=False, archive=False):
 def snapshot(r, path):
     r.need(path.is_dir() and not r.redirected(path),'Managed skill not found')
     rec=path/RECORD
-    r.need(not r.redirected(rec) and rec.is_file() and rec.stat().st_size<=r.MAX_FILE,'Managed record missing')
+    r.need(r.single_link_file_info(rec,'Managed record missing').st_size<=r.MAX_FILE,'Managed record missing')
     record=json.loads(rec.read_text(encoding='utf-8')); files={}; total=0
     for p in path.rglob('*'):
         r.need(not r.redirected(p),'Symlink prohibited')
         if p==rec: continue
         rel=p.relative_to(path).as_posix(); r.safe_path(rel)
         if p.is_dir(): continue
-        r.need(p.is_file(),'Nonregular file'); n=p.stat().st_size; total+=n
+        n=r.single_link_file_info(p).st_size; total+=n
         r.need(n<=r.MAX_FILE and total<=r.MAX_TOTAL and len(files)<r.MAX_FILES,'Bundle exceeds limits')
         files[rel]=p.read_bytes()
     current=r.review(files,record['review']['source'])

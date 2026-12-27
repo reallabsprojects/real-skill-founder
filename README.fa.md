@@ -33,3 +33,6 @@ python real-skill-founder/scripts/rsf.py pack "طراحی رابط کاربری"
 [گزارش آزمون](docs/QA.md) · [جدول سازگاری](docs/COMPATIBILITY.md) · [مسیر انتشار](docs/PUBLISH-FIRST-FA.md) · [مجوز MIT](LICENSE) · [محدودهٔ حقوق و مجوز](docs/RIGHTS-AND-LICENSE.md)
 
 [Release readiness checklist / چک‌لیست انتشار و وضعیت آزمون‌ها](RELEASE_CHECKLIST.md)
+
+### دسترسی اختیاری GitHub
+برای جست‌وجوی مخزن عمومی ابتدا حالت بدون توکن را استفاده کنید. در صورت نیاز، توکن اختصاصی کوتاه‌مدت و فقط با حداقل دسترسی خواندن لازم انتخاب کنید؛ دسترسی نوشتن، مدیریت یا مخازن خصوصی گسترده لازم نیست. GITHUB_TOKEN را در چت، کد، آرگومان فرمان یا گزارش‌ها قرار ندهید. برای تست آفلاین نیازی به توکن نیست. [راهنمای امنیت و توکن](SECURITY.md#optional-github-access-token).
