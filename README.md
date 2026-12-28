@@ -64,3 +64,13 @@ This is a release candidate, not a certified security product. Ranking is lexica
 
 ### Optional authenticated discovery
 The default for public discovery is anonymous. If GitHub requires authentication for a chosen read-only request, use a dedicated, short-lived, minimally privileged token; never use broad private-repository or write access. Set GITHUB_TOKEN only in a secure temporary process environment, never in source, chat, command arguments or logs. Review [security and token handling](SECURITY.md#optional-github-access-token). Offline fixture tests require no token.
+
+## Start exploring in about 60 seconds
+
+With Python 3.10+ and dependencies already prepared, inspect the RC10 disposable local fixture walkthrough, digest review and CLI help; no token or host activation.
+
+This is a short orientation, not an installation-time promise. Prepare documented prerequisites before running local examples. See the [release readiness checklist](RELEASE_CHECKLIST.md) for known limits and exact version evidence.
+
+[Roadmap and feedback priorities](docs/ROADMAP.md) · [راهنمای فارسی](README.fa.md)
+
+**Feedback:** Report unclear fixture step and redacted OS/Python output. [Issues](https://github.com/reallabsprojects/real-skill-founder/issues). Use SECURITY for vulnerability reports; no private data.
