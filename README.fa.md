@@ -1,4 +1,6 @@
 > **آخرین پیش‌انتشار عمومی: [نسخهٔ v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [وب‌سایت](https://reallabsprojects.github.io/real-skill-founder/#fa) · [English](README.md)
+
+**وضعیت CI شاخهٔ main (۳۰ دسامبر ۲۰۲۶):** [اجرای آزمون‌ها](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52270318843) هر چهار ترکیب اوبونتو و ویندوز با پایتون ۳٫۱۰ و ۳٫۱۲ را موفق گزارش کرد. دو اجرای macOS پیش از شروع لغو شدند، بنابراین CI کامل سبز نیست و macOS تأیید نشده. [آزمون جداگانهٔ زنده](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52270318914) موفق بود. تگ RC10 بدون تغییر باقی مانده است.
 > این نسخه پایدار نیست و فعال‌سازی خودکار در محیط مقصد هنوز تأیید نشده است.
 
 # RealSkillFounder — ریل اسکیل فاندر

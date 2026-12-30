@@ -1,4 +1,6 @@
 > **Latest public pre-release: [v1.0.0-rc.10](https://github.com/reallabsprojects/real-skill-founder/releases/tag/v1.0.0-rc.10)** · [Website](https://reallabsprojects.github.io/real-skill-founder/) · [فارسی](README.fa.md)
+
+**Main-branch CI note (2026-12-30):** [run 52270318843](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52270318843) passed all four Ubuntu/Windows Python 3.10/3.12 regression jobs; both macOS jobs were cancelled before running, so the overall run is not green and macOS remains unverified. The [separate live smoke](https://github.com/reallabsprojects/real-skill-founder/actions/runs/52270318914) succeeded. These results do not change the RC10 release tag.
 > Review-first, not stable; no claim of automatic host activation.
 
 # RealSkillFounder
